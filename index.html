@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>غيث مطروح | Ghaith Matrouh</title>
+<style>
+  :root{
+    --bg:#f2fafa; --card:#ffffff; --ink:#123c40; --muted:#5d7d80;
+    --teal:#0e9aa7; --teal-dark:#087f8c; --sky:#38bdf8; --mint:#d9f4ee;
+    --sand:#f7d774; --sand-soft:#fff3cf; --coral:#ff7a66; --coral-soft:#ffe7e1;
+    --green:#2fbf71; --green-soft:#dcf7e8; --line:#dceeed;
+    --shadow:0 10px 30px rgba(14,90,100,.08); --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .app{display:flex;min-height:100vh}
+  /* Sidebar */
+  .sidebar{width:250px;background:linear-gradient(180deg,#e8f8f5,#f7fcfb);border-left:1px solid var(--line);padding:26px 20px;position:sticky;top:0;height:100vh}
+  .logo{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .logo-badge{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--sky),var(--teal));display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;box-shadow:var(--shadow)}
+  .logo h1{font-size:24px;line-height:1.1}
+  .logo small{color:var(--teal-dark);font-weight:700;letter-spacing:1.5px;font-size:11px}
+  .tagline{background:var(--sand-soft);border:1px dashed #e8c85a;border-radius:14px;padding:12px;font-size:14px;font-weight:700;text-align:center;margin:18px 0 24px}
+  .nav button{width:100%;text-align:right;background:transparent;border:0;padding:13px 14px;border-radius:14px;font-size:16px;font-family:inherit;color:var(--ink);cursor:pointer;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .nav button span{font-size:11px;color:var(--muted);letter-spacing:.5px}
+  .nav button:hover{background:#e2f4f1}
+  .nav button.active{background:var(--teal);color:#fff;box-shadow:var(--shadow)}
+  .nav button.active span{color:#d8f6f8}
+  .side-note{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;color:var(--muted);line-height:1.7}
+  .side-note b{color:var(--ink)}
+  /* Main */
+  .main{flex:1;padding:28px 34px;max-width:1280px;margin:0 auto;width:100%}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+  .topbar h2{font-size:30px}
+  .topbar p{color:var(--muted);margin-top:4px}
+  .live{background:var(--green-soft);color:#147a45;font-weight:800;border-radius:999px;padding:9px 16px;font-size:14px}
+  .live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:7px}
+  .view{display:none;animation:fade .35s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .hero{background:linear-gradient(120deg,#dff6fb,#e9f9ef 55%,#fff3cf);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;justify-content:space-between;gap:24px;align-items:center;box-shadow:var(--shadow)}
+  .hero h3{font-size:32px;line-height:1.35;max-width:640px}
+  .hero h3 em{color:var(--teal-dark);font-style:normal}
+  .hero p{color:#41686c;line-height:1.9;margin-top:10px;max-width:640px;font-size:16px}
+  .hero-badge{background:#fff;border-radius:22px;padding:20px;text-align:center;min-width:210px;box-shadow:var(--shadow)}
+  .hero-badge .big{font-size:46px;font-weight:900;color:var(--teal-dark)}
+  .hero-badge small{color:var(--muted);font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .kpi .icon{font-size:26px}
+  .kpi .num{font-size:32px;font-weight:900;margin:6px 0 2px}
+  .kpi .lbl{color:var(--muted);font-size:14px;line-height:1.6}
+  .kpi .en{font-size:11px;letter-spacing:1px;color:var(--teal);font-weight:800}
+  .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h4{font-size:20px;margin-bottom:6px}
+  .card .sub{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:16px}
+  .en-tag{font-size:11px;letter-spacing:1.2px;color:var(--teal-dark);background:var(--mint);border-radius:999px;padding:4px 10px;font-weight:800}
+  input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+  .slider-row{display:flex;justify-content:space-between;font-weight:800;color:var(--teal-dark)}
+  .forecast-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .forecast-out div{background:#f4fbfb;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+  .forecast-out b{font-size:24px;display:block;color:var(--teal-dark)}
+  .forecast-out span{font-size:13px;color:var(--muted)}
+  .bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:16px;border-bottom:2px solid var(--line)}
+  .bar-wrap{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+  .bar{border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--sky),var(--teal));margin:0 auto;width:72%;transition:height .4s}
+  .bar.sand{background:linear-gradient(180deg,var(--sand),#f0b84b)}
+  .bar.coral{background:linear-gradient(180deg,#ffb09f,var(--coral))}
+  .bar-wrap small{display:block;margin-top:8px;color:var(--muted);font-weight:700}
+  .alert{display:flex;gap:12px;padding:14px;border-radius:16px;margin-bottom:12px;line-height:1.7;font-size:15px}
+  .alert.red{background:var(--coral-soft)} .alert.yellow{background:var(--sand-soft)} .alert.green{background:var(--green-soft)}
+  .alert b{display:block}
+  .ai-box{background:linear-gradient(135deg,#e6f7ff,#eafff3);border:1.5px solid #bfe8dd;border-radius:var(--radius);padding:22px;margin-top:18px}
+  .ai-box h4{font-size:20px;margin-bottom:8px}
+  .ai-box p{line-height:1.9;color:#335f63}
+  /* Map */
+  .map-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+  .map-card{background:linear-gradient(180deg,#dff4fb 0 34%,#fdf3d3 34% 100%);border:1px solid var(--line);border-radius:24px;min-height:560px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .sea-label{position:absolute;top:34px;right:36px;font-weight:900;color:#2b7fa3;font-size:20px}
+  .coast{position:absolute;top:31%;right:0;left:0;height:26px;background:#fff8df;border-top:3px dashed #e8c85a;transform:rotate(-2deg)}
+  .city{position:absolute;font-weight:800;color:#41686c;font-size:14px;background:rgba(255,255,255,.75);padding:3px 9px;border-radius:999px}
+  .marker{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.18);transform:translate(50%,-50%)}
+  .marker.green{background:var(--green)} .marker.yellow{background:#f0b84b} .marker.red{background:var(--coral)}
+  .marker:hover{scale:1.15}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted);font-weight:700}
+  .dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-left:5px;vertical-align:-2px}
+  .well-panel .score{font-size:52px;font-weight:900;color:var(--coral)}
+  .meter{height:16px;background:#edf4f4;border-radius:999px;overflow:hidden;margin:10px 0 16px}
+  .meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--teal))}
+  .rows div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .rows span{color:var(--muted)} .rows b{color:var(--ink)}
+  .btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:13px 20px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px;width:100%}
+  .btn:hover{background:var(--teal-dark)}
+  /* Table / maintenance */
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{background:#eef9f7;color:var(--teal-dark);padding:13px;text-align:right}
+  td{padding:14px 13px;border-bottom:1px solid var(--line)}
+  .pill{border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+  .pill.red{background:var(--coral-soft);color:#c7432f}.pill.yellow{background:var(--sand-soft);color:#9a7414}.pill.green{background:var(--green-soft);color:#147a45}
+  .route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .stop{background:#f4fbfb;border:1.5px solid var(--line);border-radius:14px;padding:11px 15px;font-weight:800}
+  .arrow{color:var(--teal);font-weight:900;font-size:20px}
+  footer{color:var(--muted);text-align:center;padding:26px;font-size:13px}
+  @media(max-width:900px){.sidebar{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.map-layout{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}}
+
+  /* Language toggle + mobile */
+  .lang-btn{background:#fff;border:1.5px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:9px 18px;font-family:inherit;font-weight:900;cursor:pointer;font-size:15px}
+  .lang-btn:hover{background:var(--mint)}
+  html[dir="ltr"] .sidebar{border-left:0;border-right:1px solid var(--line)}
+  html[dir="ltr"] .nav button{text-align:left}
+  html[dir="ltr"] .live i{margin-left:0;margin-right:7px}
+  @media(max-width:760px){
+    .app{display:block}
+    .sidebar{display:block;position:fixed;bottom:0;right:0;left:0;top:auto;width:100%;height:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:50;border-top:1px solid var(--line);border-left:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
+    .sidebar .logo,.sidebar .tagline,.sidebar .side-note{display:none}
+    .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .nav button{margin:0;padding:9px 4px;font-size:12px;text-align:center;justify-content:center;flex-direction:column;gap:2px;line-height:1.3}
+    .nav button span{display:none}
+    .main{padding:18px 14px 110px}
+    .topbar h2{font-size:22px}.topbar p{font-size:13px}
+    .hero{padding:20px}.hero h3{font-size:23px}.hero p{font-size:14px}
+    .hero-badge{min-width:0;width:100%}
+    .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+    .kpi{padding:14px}.kpi .num{font-size:24px}
+    .forecast-out{grid-template-columns:repeat(3,1fr);gap:8px}
+    .forecast-out b{font-size:17px}.forecast-out span{font-size:11px}
+    .card{padding:16px;overflow-x:auto}
+    table{min-width:620px}
+    .map-card{min-height:430px}
+    .city{font-size:11px;padding:2px 6px}
+    .marker{width:30px;height:30px}
+    footer{padding-bottom:20px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-badge">💧</div>
+      <div><h1>غيث مطروح</h1><small>GHAITH MATROUH</small></div>
+    </div>
+    <div class="tagline">قبل المطرة... كل قطرة بحساب 🌧️</div>
+    <nav class="nav">
+      <button class="active" data-view="dashboard">🏠 لوحة القيادة <span>DASHBOARD</span></button>
+      <button data-view="map">🗺️ خريطة الخطر <span>SMART MAP</span></button>
+      <button data-view="well">💧 توقع البئر <span>AI FORECAST</span></button>
+      <button data-view="maintenance">🛠️ خطة الصيانة <span>MAINTENANCE</span></button>
+    </nav>
+    <div class="side-note"><b>Prototype — نموذج أولي</b><br>البيانات المعروضة تجريبية للتوضيح، وتُستبدل ببيانات المحافظة الفعلية عند التنفيذ.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2 id="pageTitle">لوحة قيادة غيث مطروح</h2>
+        <p>منصة ذكاء اصطناعي لحصاد مياه الأمطار والصيانة التنبؤية والتنبيه من السيول</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button><div class="live"><i></i>AI Monitoring — متابعة ذكية</div></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="dashboard">
+      <div class="hero">
+        <div>
+          <span class="en-tag">RAIN = LIFE + RISK</span>
+          <h3>المطرة في مطروح <em>نعمة وخطر</em> في نفس الوقت... وغيث يجهز لها قبل ما توصل</h3>
+          <p>نربط توقعات المطر بحالة الآبار والخزانات والسدود وعدد المستفيدين، عشان المحافظة تعرف: أين ستحصد الماء؟ وأين تحتاج الصيانة؟ وأين قد يتحول المطر إلى سيل؟</p>
+        </div>
+        <div class="hero-badge"><div class="big">86%</div><small>Readiness Score<br>جاهزية أصول حصاد المطر</small></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="icon">💧</div><div class="num">13,690</div><div class="lbl">بئر نشو منزلي تم تنفيذه</div><div class="en">RAIN WELLS</div></div>
+        <div class="kpi"><div class="icon">🏛️</div><div class="num">680</div><div class="lbl">بئر روماني تم تطهيره</div><div class="en">ROMAN WELLS</div></div>
+        <div class="kpi"><div class="icon">🛢️</div><div class="num">2,041</div><div class="lbl">خزان وجابية لتخزين المياه</div><div class="en">TANKS &amp; CISTERNS</div></div>
+        <div class="kpi"><div class="icon">⚠️</div><div class="num">14</div><div class="lbl">أصل يحتاج صيانة عاجلة قبل الموسم</div><div class="en">URGENT ACTIONS</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <span class="en-tag">AI RAIN SIMULATOR</span>
+          <h4>جرّب: لو نزلت مطرة قد إيه؟</h4>
+          <p class="sub">حرّك المؤشر وشوف توقع الذكاء الاصطناعي لحصاد المياه وكفايتها وخطر السيول.</p>
+          <div class="slider-row"><span>كمية المطر المتوقعة</span><span id="rainVal">25 مم</span></div>
+          <input type="range" id="rainRange" min="0" max="60" value="25">
+          <div class="forecast-out">
+            <div><b id="harvestOut">1.9M م³</b><span>مياه متوقع حصادها</span></div>
+            <div><b id="daysOut">74 يوم</b><span>متوسط كفاية المياه</span></div>
+            <div><b id="riskOut">متوسط</b><span>Flood Risk — خطر السيول</span></div>
+          </div>
+          <div class="bars">
+            <div class="bar-wrap"><div class="bar" style="height:62%"></div><small>مرسى مطروح</small></div>
+            <div class="bar-wrap"><div class="bar sand" style="height:44%"></div><small>النجيلة</small></div>
+            <div class="bar-wrap"><div class="bar" style="height:78%"></div><small>سيدي براني</small></div>
+            <div class="bar-wrap"><div class="bar coral" style="height:34%"></div><small>السلوم</small></div>
+            <div class="bar-wrap"><div class="bar sand" style="height:55%"></div><small>الضبعة</small></div>
+            <div class="bar-wrap"><div class="bar" style="height:88%"></div><small>سيوة</small></div>
+          </div>
+          <p class="sub" style="margin-top:10px">نسبة امتلاء متوقعة لأصول حصاد المطر حسب المنطقة</p>
+        </div>
+
+        <div class="card">
+          <span class="en-tag">SMART ALERTS</span>
+          <h4>تنبيهات ذكية</h4>
+          <p class="sub">أهم الإجراءات المقترحة قبل المطرة القادمة</p>
+          <div class="alert red">🔴<div><b>بئر أبو مرزوق — صيانة عاجلة</b>رواسب مرتفعة وعدد مستفيدين كبير. يُنصح بالتطهير خلال 7 أيام.</div></div>
+          <div class="alert yellow">🟡<div><b>وادي الرمل — خطر تجمع مياه</b>احتمال تأثر الطريق المنخفض عند مطر أعلى من 35 مم.</div></div>
+          <div class="alert green">🟢<div><b>خزانات سيوة جاهزة</b>جاهزية 93% وقدرة استيعاب ممتازة للمطرة القادمة.</div></div>
+          <div class="alert yellow">🟡<div><b>مراعي براني تحتاج متابعة</b>توقع نقص مياه ومراعٍ خلال 45 يومًا إذا تأخر المطر.</div></div>
+        </div>
+      </div>
+
+      <div class="ai-box">
+        <h4>🤖 توصية الذكاء الاصطناعي — AI Recommendation</h4>
+        <p>ابدأوا بتطهير <b>14 أصلًا عالي الأولوية</b> قبل الموسم، لأنها تخدم أكبر عدد من الأسر ولديها أعلى احتمال لفقدان جزء من المطرة القادمة. القرار النهائي للمسؤول، وغيث يشرح سبب كل توصية.</p>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="view" id="map">
+      <div class="map-layout">
+        <div>
+          <div class="map-card" id="mapCard">
+            <div class="sea-label">🌊 البحر المتوسط — Mediterranean Sea</div>
+            <div class="coast"></div>
+            <span class="city" style="top:36%;right:8%">السلوم</span>
+            <span class="city" style="top:34%;right:30%">سيدي براني</span>
+            <span class="city" style="top:36%;right:52%">مرسى مطروح</span>
+            <span class="city" style="top:34%;right:76%">الضبعة</span>
+            <span class="city" style="top:38%;right:86%">العلمين</span>
+            <span class="city" style="top:78%;right:44%">🌴 سيوة</span>
+            <!-- markers injected by JS -->
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--green)"></i>جاهز Ready</span>
+            <span><i class="dot" style="background:#f0b84b"></i>يحتاج متابعة Watch</span>
+            <span><i class="dot" style="background:var(--coral)"></i>خطر / صيانة عاجلة Urgent</span>
+            <span>اضغط أي علامة لعرض تفاصيل الأصل</span>
+          </div>
+        </div>
+        <div class="card well-panel">
+          <span class="en-tag">ASSET DETAILS</span>
+          <h4 id="wellName">بئر أبو مرزوق</h4>
+          <p class="sub" id="wellType">بئر نشو — سيدي براني</p>
+          <div>درجة الخطر <span style="color:var(--muted)">Risk Score</span></div>
+          <div class="score" id="wellScore">82</div>
+          <div class="meter"><i id="wellMeter" style="width:82%;background:linear-gradient(90deg,#ffb09f,var(--coral))"></i></div>
+          <div class="rows">
+            <div><span>السعة التخزينية</span><b id="wellCap">140 م³</b></div>
+            <div><span>الامتلاء الحالي</span><b id="wellFill">38%</b></div>
+            <div><span>عدد المستفيدين</span><b id="wellUsers">64 أسرة</b></div>
+            <div><span>آخر صيانة</span><b id="wellMaint">منذ 14 شهرًا</b></div>
+            <div><span>الإجراء المقترح</span><b id="wellAction">تطهير عاجل</b></div>
+          </div>
+          <button class="btn" onclick="showView('well')">عرض توقع الذكاء الاصطناعي ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WELL FORECAST -->
+    <section class="view" id="well">
+      <div class="grid2">
+        <div class="card">
+          <span class="en-tag">AI FORECAST</span>
+          <h4>توقع امتلاء بئر أبو مرزوق</h4>
+          <p class="sub">بناءً على مطر متوقع 25 مم، ومساحة التجميع، وحالة الرواسب، ومعدل الاستهلاك.</p>
+          <div class="forecast-out">
+            <div><b>38%</b><span>الامتلاء الحالي</span></div>
+            <div><b>71%</b><span>بعد المطرة — قبل الصيانة</span></div>
+            <div><b style="color:var(--green)">94%</b><span>بعد المطرة — مع التطهير</span></div>
+          </div>
+          <div class="bars">
+            <div class="bar-wrap"><div class="bar sand" style="height:38%"></div><small>الآن</small></div>
+            <div class="bar-wrap"><div class="bar coral" style="height:71%"></div><small>بدون صيانة</small></div>
+            <div class="bar-wrap"><div class="bar" style="height:94%"></div><small>مع التطهير</small></div>
+          </div>
+          <p class="sub" style="margin-top:12px">التطهير قبل المطر قد يرفع الاستفادة من نفس المطرة بنسبة <b>23 نقطة مئوية</b> في هذا النموذج التجريبي.</p>
+        </div>
+        <div class="card">
+          <span class="en-tag">WHY THIS RECOMMENDATION?</span>
+          <h4>ليه غيث بيوصي بالتطهير؟</h4>
+          <p class="sub">شفافية القرار — Explainable AI</p>
+          <div class="rows">
+            <div><span>عدد المستفيدين</span><b>64 أسرة 👨‍👩‍👧</b></div>
+            <div><span>رواسب متوقعة</span><b>مرتفعة</b></div>
+            <div><span>آخر صيانة</span><b>منذ 14 شهرًا</b></div>
+            <div><span>كفاية المياه بعد المطر</span><b>من 41 إلى 68 يومًا</b></div>
+            <div><span>أولوية التنفيذ</span><b style="color:var(--coral)">عالية جدًا</b></div>
+          </div>
+          <div class="ai-box" style="margin-top:16px">
+            <h4>🤖 الخلاصة</h4>
+            <p>نفس المطرة، لكن نتيجة مختلفة تمامًا إذا تم تجهيز البئر قبلها. هنا قيمة غيث: <b>نستعد قبل القطرة، لا نتحرك بعد ضياعها.</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAINTENANCE -->
+    <section class="view" id="maintenance">
+      <div class="card">
+        <span class="en-tag">PREDICTIVE MAINTENANCE</span>
+        <h4>خطة صيانة مرتبة بالذكاء الاصطناعي</h4>
+        <p class="sub">الأولوية حسب: درجة الخطر × عدد المستفيدين × احتمال فقدان مياه المطرة القادمة.</p>
+        <table>
+          <tr><th>الأصل</th><th>المنطقة</th><th>المستفيدون</th><th>Risk Score</th><th>الإجراء</th><th>الموعد المقترح</th></tr>
+          <tr><td><b>بئر أبو مرزوق</b></td><td>سيدي براني</td><td>64 أسرة</td><td><span class="pill red">82</span></td><td>تطهير رواسب</td><td>خلال 7 أيام</td></tr>
+          <tr><td><b>خزان الظافر</b></td><td>النجيلة</td><td>48 أسرة</td><td><span class="pill red">76</span></td><td>إصلاح مدخل المياه</td><td>خلال 10 أيام</td></tr>
+          <tr><td><b>بئر روماني — شماس</b></td><td>السلوم</td><td>39 أسرة</td><td><span class="pill yellow">63</span></td><td>فحص وتطهير جزئي</td><td>خلال أسبوعين</td></tr>
+          <tr><td><b>جابية أبو سطيل</b></td><td>براني</td><td>57 أسرة</td><td><span class="pill yellow">58</span></td><td>تقوية السد الترابي</td><td>قبل الموسم</td></tr>
+          <tr><td><b>خزانات سيوة</b></td><td>سيوة</td><td>120 أسرة</td><td><span class="pill green">24</span></td><td>متابعة دورية</td><td>جاهزة ✅</td></tr>
+        </table>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <span class="en-tag">SMART ROUTE</span>
+        <h4>مسار فريق الصيانة المقترح</h4>
+        <p class="sub">تجميع المهام القريبة في رحلة واحدة لتقليل الوقت والتكلفة.</p>
+        <div class="route">
+          <span class="stop">🏁 مرسى مطروح</span><span class="arrow">←</span>
+          <span class="stop">النجيلة</span><span class="arrow">←</span>
+          <span class="stop">أبو سطيل</span><span class="arrow">←</span>
+          <span class="stop">أبو مرزوق</span><span class="arrow">←</span>
+          <span class="stop">شماس</span><span class="arrow">←</span>
+          <span class="stop">✅ اكتمال 4 مهام</span>
+        </div>
+        <div class="ai-box">
+          <h4>💡 أثر الخطة</h4>
+          <p>بدل زيارات متفرقة ورد فعل بعد المشكلة، تحصل المحافظة على خطة واحدة واضحة: <b>أين نذهب؟ ولماذا؟ وبأي ترتيب؟</b></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>Ghaith Matrouh — Prototype for demonstration • غيث مطروح — نموذج أولي للعرض • البيانات تجريبية</footer>
+  </main>
+</div>
+
+<script>
+const titles={dashboard:'لوحة قيادة غيث مطروح',map:'خريطة الخطر الذكية — Smart Map',well:'توقع الذكاء الاصطناعي — AI Forecast',maintenance:'خطة الصيانة التنبؤية — Predictive Maintenance'};
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+  document.getElementById('pageTitle').textContent=titles[id];
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+// Rain simulator
+const range=document.getElementById('rainRange');
+function updateRain(){
+  const r=+range.value;
+  document.getElementById('rainVal').textContent=r+' مم';
+  document.getElementById('harvestOut').textContent=(r*0.076).toFixed(1)+'M م³';
+  document.getElementById('daysOut').textContent=Math.round(18+r*2.25)+' يوم';
+  const risk=document.getElementById('riskOut');
+  if(r<15){risk.textContent='منخفض';risk.style.color='var(--green)'}
+  else if(r<35){risk.textContent='متوسط';risk.style.color='#d99a16'}
+  else{risk.textContent='مرتفع';risk.style.color='var(--coral)'}
+}
+range.addEventListener('input',updateRain); updateRain();
+
+// Map markers
+const wells=[
+ {name:'بئر أبو مرزوق',type:'بئر نشو — سيدي براني',score:82,cap:'140 م³',fill:'38%',users:'64 أسرة',maint:'منذ 14 شهرًا',action:'تطهير عاجل',x:31,y:52,c:'red',icon:'!'},
+ {name:'خزان الظافر',type:'خزان حصاد — النجيلة',score:76,cap:'220 م³',fill:'44%',users:'48 أسرة',maint:'منذ 11 شهرًا',action:'إصلاح مدخل المياه',x:43,y:60,c:'red',icon:'!'},
+ {name:'بئر روماني — شماس',type:'بئر روماني — السلوم',score:63,cap:'1,800 م³',fill:'52%',users:'39 أسرة',maint:'منذ 9 أشهر',action:'فحص وتطهير جزئي',x:12,y:55,c:'yellow',icon:'◐'},
+ {name:'سد وادي الرمل',type:'سد حصاد وحماية — مرسى مطروح',score:58,cap:'—',fill:'—',users:'منطقة القصر',maint:'منذ 6 أشهر',action:'مراقبة منسوب الوادي',x:56,y:50,c:'yellow',icon:'◐'},
+ {name:'خزانات سيوة',type:'خزانات حصاد — واحة سيوة',score:24,cap:'650 م³',fill:'81%',users:'120 أسرة',maint:'منذ شهرين',action:'متابعة دورية',x:47,y:84,c:'green',icon:'✓'},
+ {name:'جابية الضبعة',type:'جابية ري تكميلي — الضبعة',score:31,cap:'400 م³',fill:'76%',users:'35 أسرة',maint:'منذ 4 أشهر',action:'جاهزة للموسم',x:78,y:56,c:'green',icon:'✓'},
+ {name:'بئر العلمين',type:'بئر نشو — العلمين',score:45,cap:'120 م³',fill:'61%',users:'28 أسرة',maint:'منذ 7 أشهر',action:'متابعة قبل الموسم',x:91,y:54,c:'yellow',icon:'◐'}
+];
+const map=document.getElementById('mapCard');
+wells.forEach(w=>{
+  const m=document.createElement('button');
+  m.className='marker '+w.c; m.textContent=w.icon;
+  m.style.right=w.x+'%'; m.style.top=w.y+'%'; m.title=w.name;
+  m.onclick=()=>{
+    document.getElementById('wellName').textContent=w.name;
+    document.getElementById('wellType').textContent=w.type;
+    const s=document.getElementById('wellScore'); s.textContent=w.score;
+    s.style.color=w.c==='red'?'var(--coral)':w.c==='yellow'?'#d99a16':'var(--green)';
+    const meter=document.getElementById('wellMeter'); meter.style.width=w.score+'%';
+    meter.style.background=w.c==='red'?'linear-gradient(90deg,#ffb09f,var(--coral))':w.c==='yellow'?'linear-gradient(90deg,var(--sand),#f0b84b)':'linear-gradient(90deg,#8fe3b0,var(--green))';
+    document.getElementById('wellCap').textContent=w.cap;
+    document.getElementById('wellFill').textContent=w.fill;
+    document.getElementById('wellUsers').textContent=w.users;
+    document.getElementById('wellMaint').textContent=w.maint;
+    document.getElementById('wellAction').textContent=w.action;
+  };
+  map.appendChild(m);
+});
+
+
+// ---- Bilingual AR / EN toggle ----
+const I18N={
+"غيث مطروح":"Ghaith Matrouh",
+"قبل المطرة... كل قطرة بحساب 🌧️":"Before the rain... every drop counts 🌧️",
+"🏠 لوحة القيادة":"🏠 Dashboard","🗺️ خريطة الخطر":"🗺️ Smart Map","💧 توقع البئر":"💧 Well Forecast","🛠️ خطة الصيانة":"🛠️ Maintenance",
+"منصة ذكاء اصطناعي لحصاد مياه الأمطار والصيانة التنبؤية والتنبيه من السيول":"AI platform for rainwater harvesting, predictive maintenance & flood alerts",
+"المطرة في مطروح":"Rain in Matrouh is","نعمة وخطر":"a blessing and a risk","في نفس الوقت... وغيث يجهز لها قبل ما توصل":"at the same time... Ghaith prepares before it arrives",
+"نربط توقعات المطر بحالة الآبار والخزانات والسدود وعدد المستفيدين، عشان المحافظة تعرف: أين ستحصد الماء؟ وأين تحتاج الصيانة؟ وأين قد يتحول المطر إلى سيل؟":"We link rain forecasts to wells, tanks, dams and beneficiaries so the governorate knows: where will water be harvested? where is maintenance needed? and where could rain become a flood?",
+"جاهزية أصول حصاد المطر":"Rainwater asset readiness",
+"بئر نشو منزلي تم تنفيذه":"domestic rain wells built","بئر روماني تم تطهيره":"Roman wells rehabilitated","خزان وجابية لتخزين المياه":"tanks & cisterns","أصل يحتاج صيانة عاجلة قبل الموسم":"assets need urgent maintenance",
+"جرّب: لو نزلت مطرة قد إيه؟":"Try it: how much rain?","حرّك المؤشر وشوف توقع الذكاء الاصطناعي لحصاد المياه وكفايتها وخطر السيول.":"Move the slider to see AI forecasts for harvested water, sufficiency and flood risk.",
+"كمية المطر المتوقعة":"Expected rainfall","مياه متوقع حصادها":"expected harvested water","متوسط كفاية المياه":"average water sufficiency","مرسى مطروح":"Marsa Matrouh","النجيلة":"El Negila","سيدي براني":"Sidi Barrani","السلوم":"Sallum","الضبعة":"El Dabaa","سيوة":"Siwa",
+"نسبة امتلاء متوقعة لأصول حصاد المطر حسب المنطقة":"Expected fill level of rainwater assets by area",
+"تنبيهات ذكية":"Smart Alerts","أهم الإجراءات المقترحة قبل المطرة القادمة":"Top recommended actions before the next rain",
+"توصية الذكاء الاصطناعي — AI Recommendation":"AI Recommendation",
+"ابدأوا بتطهير":"Start by cleaning","14 أصلًا عالي الأولوية":"14 high-priority assets","قبل الموسم، لأنها تخدم أكبر عدد من الأسر ولديها أعلى احتمال لفقدان جزء من المطرة القادمة. القرار النهائي للمسؤول، وغيث يشرح سبب كل توصية.":"before the season — they serve the most families and risk losing the most rainwater. The final decision stays with officials; Ghaith explains every recommendation.",
+"🌊 البحر المتوسط — Mediterranean Sea":"🌊 Mediterranean Sea","🌴 سيوة":"🌴 Siwa",
+"جاهز Ready":"Ready","يحتاج متابعة Watch":"Watch","خطر / صيانة عاجلة Urgent":"Urgent","اضغط أي علامة لعرض تفاصيل الأصل":"Tap a marker for asset details",
+"درجة الخطر":"Risk score","السعة التخزينية":"Storage capacity","الامتلاء الحالي":"Current fill","عدد المستفيدين":"Beneficiaries","آخر صيانة":"Last maintenance","الإجراء المقترح":"Recommended action",
+"عرض توقع الذكاء الاصطناعي ←":"View AI forecast →",
+"توقع امتلاء بئر أبو مرزوق":"Abu Marzouk well fill forecast","بناءً على مطر متوقع 25 مم، ومساحة التجميع، وحالة الرواسب، ومعدل الاستهلاك.":"Based on 25 mm expected rain, catchment area, sediment and consumption rate.",
+"بعد المطرة — قبل الصيانة":"after rain — before maintenance","بعد المطرة — مع التطهير":"after rain — with cleaning","الآن":"Now","بدون صيانة":"Without maintenance","مع التطهير":"With cleaning",
+"ليه غيث بيوصي بالتطهير؟":"Why does Ghaith recommend cleaning?","شفافية القرار — Explainable AI":"Explainable AI",
+"خطة صيانة مرتبة بالذكاء الاصطناعي":"AI-prioritized maintenance plan","الأولوية حسب: درجة الخطر × عدد المستفيدين × احتمال فقدان مياه المطرة القادمة.":"Priority = risk score × beneficiaries × probability of losing next rainfall.",
+"الأصل":"Asset","المنطقة":"Area","المستفيدون":"Beneficiaries","الإجراء":"Action","الموعد المقترح":"Suggested timing",
+"مسار فريق الصيانة المقترح":"Suggested maintenance route","تجميع المهام القريبة في رحلة واحدة لتقليل الوقت والتكلفة.":"Grouping nearby tasks in one trip to save time and cost.",
+"Ghaith Matrouh — Prototype for demonstration • غيث مطروح — نموذج أولي للعرض • البيانات تجريبية":"Ghaith Matrouh — Prototype for demonstration • Demo data"
+};
+let lang='ar'; const originals=new Map();
+function collectText(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.nodeValue.trim();if(k&&I18N[k]&&!originals.has(n))originals.set(n,n.nodeValue)}}
+function toggleLang(){
+  collectText(); lang=(lang==='ar')?'en':'ar';
+  document.documentElement.lang=lang; document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+  originals.forEach((orig,node)=>{const k=orig.trim();node.nodeValue=(lang==='en')?orig.replace(k,I18N[k]):orig});
+  document.getElementById('langBtn').textContent=(lang==='ar')?'🌐 English':'🌐 العربية';
+  const cur=document.querySelector('.view.active').id;
+  document.getElementById('pageTitle').textContent=(lang==='en')?titlesEn[cur]:titles[cur];
+}
+const titlesEn={dashboard:'Ghaith Matrouh Dashboard',map:'Smart Risk Map',well:'AI Forecast',maintenance:'Predictive Maintenance'};
+
+// Open a specific view for screenshots: index.html?view=map
+const startView=new URLSearchParams(location.search).get('view');
+if(startView && titles[startView]) showView(startView);
+</script>
+</body>
+</html>
