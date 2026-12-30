@@ -4,6 +4,8 @@
 
 🌧️ قبل المطرة... كل قطرة بحساب — Before the rain... every drop counts
 
+🔗 **Live Demo:** https://nadaahmed-attia.github.io/ghaith-matrouh/
+
 نموذج أولي تفاعلي + عرض تقديمي 10 سلايدات لمشروع ذكاء اصطناعي لحصاد مياه الأمطار في محافظة مطروح.
 
 ## الملفات
