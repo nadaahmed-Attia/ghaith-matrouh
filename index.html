@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>غيث مطروح | Ghaith Matrouh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f2fafa; --card:#ffffff; --ink:#123c40; --muted:#5d7d80;
@@ -13,7 +15,7 @@
     --shadow:0 10px 30px rgba(14,90,100,.08); --radius:20px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
   .app{display:flex;min-height:100vh}
   /* Sidebar */
   .sidebar{width:250px;background:linear-gradient(180deg,#e8f8f5,#f7fcfb);border-left:1px solid var(--line);padding:26px 20px;position:sticky;top:0;height:100vh}
@@ -32,7 +34,7 @@
   /* Main */
   .main{flex:1;padding:28px 34px;max-width:1280px;margin:0 auto;width:100%}
   .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px;flex-wrap:wrap}
-  .topbar h2{font-size:30px}
+  .topbar h2{font-size:30px;font-family:Cairo,sans-serif;font-weight:900}
   .topbar p{color:var(--muted);margin-top:4px}
   .live{background:var(--green-soft);color:#147a45;font-weight:800;border-radius:999px;padding:9px 16px;font-size:14px}
   .live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:7px}
@@ -119,6 +121,60 @@
   .story-nums span{font-size:12px;color:var(--muted)}
   .verdict{margin-top:18px;background:linear-gradient(120deg,#dff6fb,#e9f9ef);border:1.5px solid #bfe8dd;border-radius:20px;padding:20px;text-align:center;font-size:19px;font-weight:800;color:var(--teal-dark);line-height:1.8}
   @media(max-width:900px){.story-grid{grid-template-columns:1fr}}
+
+  /* ===== UI/UX Pro Max hero (Glassmorphism, RTL full) ===== */
+  .mega-hero{position:relative;overflow:hidden;border-radius:32px;color:#fff;
+    background:linear-gradient(135deg,#062a3a 0%,#075e6b 45%,#0e9aa7 100%);
+    padding:52px 48px 40px;box-shadow:0 24px 60px rgba(6,60,75,.35)}
+  .mega-hero::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 300px at 85% -10%,rgba(56,189,248,.45),transparent 60%),
+               radial-gradient(500px 260px at 5% 110%,rgba(247,215,116,.28),transparent 60%)}
+  .rain-layer{position:absolute;inset:0;pointer-events:none;opacity:.5}
+  .rain-layer i{position:absolute;top:-40px;width:2px;height:34px;border-radius:2px;
+    background:linear-gradient(180deg,transparent,#bfefff);animation:rainfall linear infinite}
+  @keyframes rainfall{to{transform:translateY(560px)}}
+  .mega-grid{position:relative;display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+  .mega-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px);border-radius:999px;
+    padding:8px 16px;font-size:13px;font-weight:700;letter-spacing:.4px}
+  .mega-eyebrow b{color:var(--sand)}
+  .mega-hero h3{font-family:Cairo,sans-serif;font-weight:900;font-size:52px;line-height:1.25;margin:20px 0 14px}
+  .mega-hero h3 em{font-style:normal;color:var(--sand)}
+  .mega-hero h3 .hl{background:linear-gradient(transparent 62%,rgba(56,189,248,.55) 62%)}
+  .mega-sub{font-size:18px;line-height:1.9;color:#dff6fb;max-width:620px}
+  .mega-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+  .cta-gold{background:linear-gradient(135deg,#f7d774,#f2b544);color:#4a3200;border:0;border-radius:16px;
+    padding:15px 26px;font-family:Cairo,sans-serif;font-size:17px;font-weight:900;cursor:pointer;
+    box-shadow:0 12px 28px rgba(242,181,68,.4);transition:transform .2s,box-shadow .2s}
+  .cta-gold:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(242,181,68,.5)}
+  .cta-glass{background:rgba(255,255,255,.13);color:#fff;border:1.5px solid rgba(255,255,255,.45);
+    backdrop-filter:blur(12px);border-radius:16px;padding:15px 26px;font-family:Cairo,sans-serif;
+    font-size:17px;font-weight:800;cursor:pointer;transition:background .2s,transform .2s}
+  .cta-glass:hover{background:rgba(255,255,255,.24);transform:translateY(-3px)}
+  .cta-gold:focus-visible,.cta-glass:focus-visible,.nav button:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+  .glass-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);
+    backdrop-filter:blur(18px);border-radius:26px;padding:28px;text-align:center;
+    box-shadow:0 20px 44px rgba(3,40,55,.35)}
+  .ring-wrap{position:relative;width:190px;height:190px;margin:0 auto}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-num b{font-family:Cairo,sans-serif;font-size:52px;font-weight:900;line-height:1}
+  .ring-num span{font-size:13px;color:#cdeffb;font-weight:700;letter-spacing:1px}
+  .glass-card p{margin-top:14px;font-size:16px;font-weight:700;line-height:1.8}
+  .glass-card small{color:#bfe9f5;font-size:13px}
+  .mega-stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .mega-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(14px);
+    border-radius:18px;padding:18px 12px;text-align:center;transition:transform .2s,background .2s}
+  .mega-stat:hover{transform:translateY(-4px);background:rgba(255,255,255,.18)}
+  .mega-stat b{font-family:Cairo,sans-serif;font-size:30px;font-weight:900;display:block;color:#fff}
+  .mega-stat span{font-size:13px;color:#d8f3fb;font-weight:600}
+  .mega-stat .en{display:block;font-size:10px;letter-spacing:1.6px;color:#9fd8ea;margin-top:3px}
+  .kpi{transition:transform .2s,box-shadow .2s}
+  .kpi:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(14,90,100,.16)}
+  @media(max-width:900px){.mega-grid{grid-template-columns:1fr}.mega-hero{padding:36px 24px 28px}
+    .mega-hero h3{font-size:36px}.mega-stats{grid-template-columns:repeat(2,1fr)}}
+  @media(prefers-reduced-motion:reduce){.rain-layer i{animation:none;display:none}
+    .cta-gold,.cta-glass,.mega-stat,.kpi{transition:none}}
   footer{color:var(--muted);text-align:center;padding:26px;font-size:13px}
   @media(max-width:900px){.sidebar{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.map-layout{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}}
 
@@ -181,21 +237,42 @@
 
     <!-- DASHBOARD -->
     <section class="view active" id="dashboard">
-      <div class="hero">
-        <div>
-          <span class="en-tag">RAIN = LIFE + RISK</span>
-          <h3>المطرة في مطروح <em>نعمة وخطر</em> في نفس الوقت... وغيث يجهز لها قبل ما توصل</h3>
-          <p>نربط توقعات المطر بحالة الآبار والخزانات والسدود وعدد المستفيدين، عشان المحافظة تعرف: أين ستحصد الماء؟ وأين تحتاج الصيانة؟ وأين قد يتحول المطر إلى سيل؟</p>
+      <div class="mega-hero">
+        <div class="rain-layer" aria-hidden="true"><i style="right:0%;animation-duration:0.90s;animation-delay:-0.00s"></i><i style="right:47%;animation-duration:1.12s;animation-delay:-0.35s"></i><i style="right:94%;animation-duration:1.34s;animation-delay:-0.70s"></i><i style="right:41%;animation-duration:1.56s;animation-delay:-1.05s"></i><i style="right:88%;animation-duration:1.78s;animation-delay:-1.40s"></i><i style="right:35%;animation-duration:0.90s;animation-delay:-1.75s"></i><i style="right:82%;animation-duration:1.12s;animation-delay:-2.10s"></i><i style="right:29%;animation-duration:1.34s;animation-delay:-0.00s"></i><i style="right:76%;animation-duration:1.56s;animation-delay:-0.35s"></i><i style="right:23%;animation-duration:1.78s;animation-delay:-0.70s"></i><i style="right:70%;animation-duration:0.90s;animation-delay:-1.05s"></i><i style="right:17%;animation-duration:1.12s;animation-delay:-1.40s"></i><i style="right:64%;animation-duration:1.34s;animation-delay:-1.75s"></i><i style="right:11%;animation-duration:1.56s;animation-delay:-2.10s"></i><i style="right:58%;animation-duration:1.78s;animation-delay:-0.00s"></i><i style="right:5%;animation-duration:0.90s;animation-delay:-0.35s"></i><i style="right:52%;animation-duration:1.12s;animation-delay:-0.70s"></i><i style="right:99%;animation-duration:1.34s;animation-delay:-1.05s"></i><i style="right:46%;animation-duration:1.56s;animation-delay:-1.40s"></i><i style="right:93%;animation-duration:1.78s;animation-delay:-1.75s"></i><i style="right:40%;animation-duration:0.90s;animation-delay:-2.10s"></i><i style="right:87%;animation-duration:1.12s;animation-delay:-0.00s"></i><i style="right:34%;animation-duration:1.34s;animation-delay:-0.35s"></i><i style="right:81%;animation-duration:1.56s;animation-delay:-0.70s"></i><i style="right:28%;animation-duration:1.78s;animation-delay:-1.05s"></i><i style="right:75%;animation-duration:0.90s;animation-delay:-1.40s"></i><i style="right:22%;animation-duration:1.12s;animation-delay:-1.75s"></i><i style="right:69%;animation-duration:1.34s;animation-delay:-2.10s"></i></div>
+        <div class="mega-grid">
+          <div>
+            <span class="mega-eyebrow">💧 محافظة مطروح &nbsp;•&nbsp; <b>GHAITH MATROUH</b></span>
+            <h3>قبل المطرة...<br><em>كل قطرة</em> <span class="hl">بحساب</span></h3>
+            <p class="mega-sub">منصة ذكاء اصطناعي تدير أصول حصاد مياه الأمطار في مطروح: تعرف أين سيُحصد الماء، وأين تحتاج الصيانة، وأين قد يتحول المطر إلى سيل — قبل أن تصل المطرة، لا بعد الأزمة.</p>
+            <div class="mega-ctas">
+              <button class="cta-gold" onclick="showView('story')">🌧️ جرّب: مطرة واحدة... مصيرين</button>
+              <button class="cta-glass" onclick="showView('map')">🗺️ خريطة الخطر الذكية</button>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="ring-wrap">
+              <svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="جاهزية أصول حصاد المطر 86 بالمئة">
+                <circle cx="95" cy="95" r="82" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="15"/>
+                <circle cx="95" cy="95" r="82" fill="none" stroke="url(#ringGrad)" stroke-width="15"
+                        stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="72"/>
+                <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2fbf71"/>
+                </linearGradient></defs>
+              </svg>
+              <div class="ring-num"><b>86%</b><span>READINESS SCORE</span></div>
+            </div>
+            <p>جاهزية أصول حصاد المطر<br>للموسم القادم</p>
+            <small>14 أصلًا يحتاج صيانة عاجلة قبل الموسم ⚠️</small>
+          </div>
         </div>
-        <div class="hero-badge"><div class="big">86%</div><small>Readiness Score<br>جاهزية أصول حصاد المطر</small></div>
+        <div class="mega-stats">
+          <div class="mega-stat"><b>13,690</b><span>بئر منزلي لحصاد المطر</span><span class="en">RAIN WELLS</span></div>
+          <div class="mega-stat"><b>680</b><span>بئر روماني تم تطهيره</span><span class="en">ROMAN WELLS</span></div>
+          <div class="mega-stat"><b>2,041</b><span>خزان وجابية للتخزين</span><span class="en">TANKS &amp; CISTERNS</span></div>
+          <div class="mega-stat"><b>16,411</b><span>أصل مائي تحت المتابعة</span><span class="en">TOTAL ASSETS</span></div>
+        </div>
       </div>
 
-      <div class="kpis">
-        <div class="kpi"><div class="icon">💧</div><div class="num">13,690</div><div class="lbl">بئر نشو منزلي تم تنفيذه</div><div class="en">RAIN WELLS</div></div>
-        <div class="kpi"><div class="icon">🏛️</div><div class="num">680</div><div class="lbl">بئر روماني تم تطهيره</div><div class="en">ROMAN WELLS</div></div>
-        <div class="kpi"><div class="icon">🛢️</div><div class="num">2,041</div><div class="lbl">خزان وجابية لتخزين المياه</div><div class="en">TANKS &amp; CISTERNS</div></div>
-        <div class="kpi"><div class="icon">⚠️</div><div class="num">14</div><div class="lbl">أصل يحتاج صيانة عاجلة قبل الموسم</div><div class="en">URGENT ACTIONS</div></div>
-      </div>
 
       <div class="grid2">
         <div class="card">
@@ -490,7 +567,7 @@ const I18N={
 "المطرة في مطروح":"Rain in Matrouh is","نعمة وخطر":"a blessing and a risk","في نفس الوقت... وغيث يجهز لها قبل ما توصل":"at the same time... Ghaith prepares before it arrives",
 "نربط توقعات المطر بحالة الآبار والخزانات والسدود وعدد المستفيدين، عشان المحافظة تعرف: أين ستحصد الماء؟ وأين تحتاج الصيانة؟ وأين قد يتحول المطر إلى سيل؟":"We link rain forecasts to wells, tanks, dams and beneficiaries so the governorate knows: where will water be harvested? where is maintenance needed? and where could rain become a flood?",
 "جاهزية أصول حصاد المطر":"Rainwater asset readiness",
-"بئر نشو منزلي تم تنفيذه":"domestic rain wells built","بئر روماني تم تطهيره":"Roman wells rehabilitated","خزان وجابية لتخزين المياه":"tanks & cisterns","أصل يحتاج صيانة عاجلة قبل الموسم":"assets need urgent maintenance",
+"بئر منزلي لحصاد المطر تم تنفيذه":"domestic rain wells built","بئر روماني تم تطهيره":"Roman wells rehabilitated","خزان وجابية لتخزين المياه":"tanks & cisterns","أصل يحتاج صيانة عاجلة قبل الموسم":"assets need urgent maintenance",
 "جرّب: لو نزلت مطرة قد إيه؟":"Try it: how much rain?","حرّك المؤشر وشوف توقع الذكاء الاصطناعي لحصاد المياه وكفايتها وخطر السيول.":"Move the slider to see AI forecasts for harvested water, sufficiency and flood risk.",
 "كمية المطر المتوقعة":"Expected rainfall","مياه متوقع حصادها":"expected harvested water","متوسط كفاية المياه":"average water sufficiency","مرسى مطروح":"Marsa Matrouh","النجيلة":"El Negila","سيدي براني":"Sidi Barrani","السلوم":"Sallum","الضبعة":"El Dabaa","سيوة":"Siwa",
 "نسبة امتلاء متوقعة لأصول حصاد المطر حسب المنطقة":"Expected fill level of rainwater assets by area",
