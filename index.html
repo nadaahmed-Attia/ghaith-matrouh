@@ -102,6 +102,23 @@
   .route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
   .stop{background:#f4fbfb;border:1.5px solid var(--line);border-radius:14px;padding:11px 15px;font-weight:800}
   .arrow{color:var(--teal);font-weight:900;font-size:20px}
+
+  /* One rain, two fates */
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .village{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);text-align:center}
+  .village .v-icon{font-size:52px}
+  .village h4{font-size:26px;margin:8px 0 4px}
+  .village.ready h4{color:#147a45}.village.blocked h4{color:#c7432f}
+  .well-visual{height:150px;border:3px solid var(--line);border-top:0;border-radius:0 0 26px 26px;margin:16px auto;max-width:280px;position:relative;overflow:hidden;background:#f4fbfb}
+  .well-water{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(180deg,var(--sky),var(--teal));transition:height .6s ease}
+  .village.blocked .well-water{background:linear-gradient(180deg,#ffb09f,var(--coral))}
+  .story-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .story-nums div{background:#f4fbfb;border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+  .story-nums b{font-size:22px;display:block;color:var(--teal-dark)}
+  .village.blocked .story-nums b{color:#c7432f}
+  .story-nums span{font-size:12px;color:var(--muted)}
+  .verdict{margin-top:18px;background:linear-gradient(120deg,#dff6fb,#e9f9ef);border:1.5px solid #bfe8dd;border-radius:20px;padding:20px;text-align:center;font-size:19px;font-weight:800;color:var(--teal-dark);line-height:1.8}
+  @media(max-width:900px){.story-grid{grid-template-columns:1fr}}
   footer{color:var(--muted);text-align:center;padding:26px;font-size:13px}
   @media(max-width:900px){.sidebar{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.map-layout{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}}
 
@@ -115,7 +132,7 @@
     .app{display:block}
     .sidebar{display:block;position:fixed;bottom:0;right:0;left:0;top:auto;width:100%;height:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:50;border-top:1px solid var(--line);border-left:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
     .sidebar .logo,.sidebar .tagline,.sidebar .side-note{display:none}
-    .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
     .nav button{margin:0;padding:9px 4px;font-size:12px;text-align:center;justify-content:center;flex-direction:column;gap:2px;line-height:1.3}
     .nav button span{display:none}
     .main{padding:18px 14px 110px}
@@ -148,6 +165,7 @@
       <button data-view="map">🗺️ خريطة الخطر <span>SMART MAP</span></button>
       <button data-view="well">💧 توقع البئر <span>AI FORECAST</span></button>
       <button data-view="maintenance">🛠️ خطة الصيانة <span>MAINTENANCE</span></button>
+      <button data-view="story">🌧️ مطرة ومصيرين <span>ONE RAIN, TWO FATES</span></button>
     </nav>
     <div class="side-note"><b>Prototype — نموذج أولي</b><br>البيانات المعروضة تجريبية للتوضيح، وتُستبدل ببيانات المحافظة الفعلية عند التنفيذ.</div>
   </aside>
@@ -332,12 +350,60 @@
       </div>
     </section>
 
+
+    <!-- ONE RAIN, TWO FATES -->
+    <section class="view" id="story">
+      <div class="hero">
+        <div>
+          <span class="en-tag">ONE RAIN, TWO FATES</span>
+          <h3>مطرة واحدة... <em>مصيرين مختلفين</em> 🌧️</h3>
+          <p>نفس المطرة نزلت على نجعين. الفرق الوحيد: نجع بئره جاهز، ونجع بئره مسدود ومحدش عرف. حرّك مؤشر المطر وشوف الفرق بالأرقام.</p>
+        </div>
+        <div class="hero-badge"><div class="big" id="storyRainVal">25 مم</div><small>كمية المطر المتوقعة<br>Expected rainfall</small></div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div class="slider-row"><span>🌧️ كمية المطر</span><span id="storyRainVal2">25 مم</span></div>
+        <input type="range" id="storyRange" min="0" max="60" value="25">
+        <div class="story-grid">
+          <div class="village ready">
+            <div class="v-icon">🏡💧</div><h4>نجع جاهز</h4>
+            <p class="sub">البئر نضيف وتم تطهيره قبل الموسم</p>
+            <div class="well-visual"><div class="well-water" id="readyWater" style="height:92%"></div></div>
+            <div class="story-nums">
+              <div><b id="readyStored">138 م³</b><span>مياه اتخزنت</span></div>
+              <div><b id="readyDays">63 يوم</b><span>كفاية للأهالي</span></div>
+              <div><b id="readyLost">12 م³</b><span>مياه ضاعت</span></div>
+            </div>
+          </div>
+          <div class="village blocked">
+            <div class="v-icon">🏜️🚫</div><h4>نجع مش جاهز</h4>
+            <p class="sub">البئر مسدود بالرواسب ومحدش عرف</p>
+            <div class="well-visual"><div class="well-water" id="blockedWater" style="height:28%"></div></div>
+            <div class="story-nums">
+              <div><b id="blockedStored">42 م³</b><span>مياه اتخزنت</span></div>
+              <div><b id="blockedDays">19 يوم</b><span>كفاية للأهالي</span></div>
+              <div><b id="blockedLost">108 م³</b><span>مياه ضاعت</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="verdict" id="storyVerdict"></div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <span class="en-tag">TANKER EARLY WARNING</span>
+        <h4>🚛 مناطق هتحتاج عربية ميه قريب — تنبيه مبكر</h4>
+        <p class="sub">غيث بيحسب أيام كفاية المياه لكل منطقة، وينبّه المحافظة قبل ما الأسرة تستنى.</p>
+        <div class="alert red">🔴<div><b>أبو مرزوق — سيدي براني</b>كفاية المياه 19 يومًا فقط إذا لم تتم الصيانة. يُنصح بالتطهير أو جدولة عربية ميه خلال أسبوعين.</div></div>
+        <div class="alert yellow">🟡<div><b>خزان الظافر — النجيلة</b>كفاية المياه 32 يومًا. إصلاح مدخل المياه يرفعها إلى 58 يومًا.</div></div>
+        <div class="alert green">🟢<div><b>خزانات سيوة</b>كفاية المياه 81 يومًا — لا حاجة لعربيات ميه هذا الموسم ✅</div></div>
+      </div>
+    </section>
+
     <footer>Ghaith Matrouh — Prototype for demonstration • غيث مطروح — نموذج أولي للعرض • البيانات تجريبية</footer>
   </main>
 </div>
 
 <script>
-const titles={dashboard:'لوحة قيادة غيث مطروح',map:'خريطة الخطر الذكية — Smart Map',well:'توقع الذكاء الاصطناعي — AI Forecast',maintenance:'خطة الصيانة التنبؤية — Predictive Maintenance'};
+const titles={dashboard:'لوحة قيادة غيث مطروح',map:'خريطة الخطر الذكية — Smart Map',well:'توقع الذكاء الاصطناعي — AI Forecast',maintenance:'خطة الصيانة التنبؤية — Predictive Maintenance',story:'مطرة واحدة... مصيرين — One Rain, Two Fates'};
 function showView(id){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
@@ -359,6 +425,29 @@ function updateRain(){
   else{risk.textContent='مرتفع';risk.style.color='var(--coral)'}
 }
 range.addEventListener('input',updateRain); updateRain();
+
+
+// One rain, two fates simulator
+const storyRange=document.getElementById('storyRange');
+function updateStory(){
+  const r=+storyRange.value, inflow=r*6, cap=140;
+  const ready=Math.min(cap,Math.round(inflow*0.92));
+  const blocked=Math.min(cap,Math.round(inflow*0.28));
+  document.getElementById('storyRainVal').textContent=r+' مم';
+  document.getElementById('storyRainVal2').textContent=r+' مم';
+  document.getElementById('readyWater').style.height=(ready/cap*100)+'%';
+  document.getElementById('blockedWater').style.height=(blocked/cap*100)+'%';
+  document.getElementById('readyStored').textContent=ready+' م³';
+  document.getElementById('blockedStored').textContent=blocked+' م³';
+  document.getElementById('readyDays').textContent=Math.round(ready/2.2)+' يوم';
+  document.getElementById('blockedDays').textContent=Math.round(blocked/2.2)+' يوم';
+  document.getElementById('readyLost').textContent=Math.max(0,inflow-ready)+' م³';
+  document.getElementById('blockedLost').textContent=Math.max(0,inflow-blocked)+' م³';
+  document.getElementById('storyVerdict').innerHTML=
+    '💡 نفس المطرة... لكن النجع الجاهز خزّن <b>'+(ready-blocked)+' م³</b> زيادة، وكفّته <b>'+
+    (Math.round(ready/2.2)-Math.round(blocked/2.2))+' يوم</b> أكتر.<br>الفرق مش في المطرة... الفرق في الاستعداد قبلها.';
+}
+storyRange.addEventListener('input',updateStory); updateStory();
 
 // Map markers
 const wells=[
@@ -430,7 +519,7 @@ function toggleLang(){
   const cur=document.querySelector('.view.active').id;
   document.getElementById('pageTitle').textContent=(lang==='en')?titlesEn[cur]:titles[cur];
 }
-const titlesEn={dashboard:'Ghaith Matrouh Dashboard',map:'Smart Risk Map',well:'AI Forecast',maintenance:'Predictive Maintenance'};
+const titlesEn={dashboard:'Ghaith Matrouh Dashboard',map:'Smart Risk Map',well:'AI Forecast',maintenance:'Predictive Maintenance',story:'One Rain, Two Fates'};
 
 // Open a specific view for screenshots: index.html?view=map
 const startView=new URLSearchParams(location.search).get('view');
